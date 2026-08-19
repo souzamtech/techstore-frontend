@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="TechStore - Catálogo de produtos integrado com API externa e API REST Spring Boot">
+
+    <title>TechStore | Catálogo de Produtos</title>
+
+
+    <!-- =====================================================
+         BOOTSTRAP 5
+         ===================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- =====================================================
+         BOOTSTRAP ICONS
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+
+    <!-- =====================================================
+         CSS DO PROJETO
+         ===================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+     ========================================================= -->
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold text-primary d-flex align-items-center gap-2"
+            href="#inicio">
+
+            <span class="fs-3">🛒</span>
+
+            <span>TechStore</span>
+
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal"
+            aria-expanded="false"
+            aria-label="Abrir menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="menuPrincipal">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link active"
+                        href="#inicio">
+
+                        Início
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="#produtos-externos">
+
+                        API Externa
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="#meus-produtos">
+
+                        Meu Banco
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+
+<header
+    id="inicio"
+    class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-4 py-5">
+
+
+            <!-- TEXTO -->
+
+            <div class="col-lg-7">
+
+                <span class="badge text-bg-primary mb-3 px-3 py-2">
+
+                    <i class="bi bi-code-slash"></i>
+
+                    Projeto Final Java
+
+                </span>
+
+
+                <h1 class="display-4 fw-bold mb-3">
+
+                    TechStore
+
+                    <span class="text-primary">
+                        API
+                    </span>
+
+                </h1>
+
+
+                <p class="lead text-secondary mb-4">
+
+                    Sistema de catálogo integrado com
+                    <strong>API externa</strong>,
+                    <strong>Spring Boot</strong> e
+                    <strong>MySQL</strong>.
+
+                </p>
+
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <a
+                        href="#produtos-externos"
+                        class="btn btn-primary btn-lg">
+
+                        <i class="bi bi-box-seam"></i>
+
+                        Ver produtos
+
+                    </a>
+
+
+                    <a
+                        href="#meus-produtos"
+                        class="btn btn-outline-secondary btn-lg">
+
+                        <i class="bi bi-database"></i>
+
+                        Meu catálogo
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ARQUITETURA -->
+
+            <div class="col-lg-5">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold mb-4">
+
+                            <i class="bi bi-diagram-3 text-primary"></i>
+
+                            Arquitetura do projeto
+
+                        </h5>
+
+
+                        <div class="d-flex align-items-center gap-3 mb-3">
+
+                            <div class="fs-4">
+                                🌐
+                            </div>
+
+                            <div>
+
+                                <strong>API Externa</strong>
+
+                                <small class="d-block text-secondary">
+                                    DummyJSON
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="text-center text-secondary mb-3">
+
+                            <i class="bi bi-arrow-down"></i>
+
+                        </div>
+
+
+                        <div class="d-flex align-items-center gap-3 mb-3">
+
+                            <div class="fs-4">
+                                💻
+                            </div>
+
+                            <div>
+
+                                <strong>Frontend</strong>
+
+                                <small class="d-block text-secondary">
+                                    HTML + CSS + JavaScript
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="text-center text-secondary mb-3">
+
+                            <i class="bi bi-arrow-down"></i>
+
+                        </div>
+
+
+                        <div class="d-flex align-items-center gap-3 mb-3">
+
+                            <div class="fs-4">
+                                ⚙️
+                            </div>
+
+                            <div>
+
+                                <strong>API Interna</strong>
+
+                                <small class="d-block text-secondary">
+                                    Spring Boot REST
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="text-center text-secondary mb-3">
+
+                            <i class="bi bi-arrow-down"></i>
+
+                        </div>
+
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="fs-4">
+                                🗄️
+                            </div>
+
+                            <div>
+
+                                <strong>MySQL</strong>
+
+                                <small class="d-block text-secondary">
+                                    Banco de dados
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     API EXTERNA
+     ========================================================= -->
+
+<section
+    id="produtos-externos"
+    class="py-5">
+
+    <div class="container">
+
+
+        <div class="row align-items-end mb-4">
+
+            <div class="col-lg-8">
+
+                <span class="badge bg-primary-subtle text-primary mb-2">
+
+                    <i class="bi bi-cloud-arrow-down"></i>
+
+                    API EXTERNA
+
+                </span>
+
+
+                <h2 class="fw-bold mb-2">
+
+                    Produtos sugeridos
+
+                </h2>
+
+
+                <p class="text-secondary mb-2">
+
+                    Produtos carregados da API pública
+                    <strong>DummyJSON</strong>.
+
+                </p>
+
+
+                <!-- LINK DIRETO PARA API -->
+
+                <a
+                    href="https://dummyjson.com/products"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="small text-decoration-none">
+
+                    <i class="bi bi-box-arrow-up-right"></i>
+
+                    Ver API externa
+
+                </a>
+
+            </div>
+
+
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+
+                <button
+                    type="button"
+                    id="btnCarregarProdutos"
+                    class="btn btn-primary">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+
+                    Carregar produtos
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- BUSCA -->
+
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-body">
+
+                <div class="row g-2">
+
+                    <div class="col-md-9">
+
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-white">
+
+                                <i class="bi bi-search"></i>
+
+                            </span>
+
+                            <input
+                                type="search"
+                                id="inputBuscaExterna"
+                                class="form-control"
+                                placeholder="Pesquisar produtos...">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <select
+                            id="selectCategoriaExterna"
+                            class="form-select">
+
+                            <option value="">
+                                Todas as categorias
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loadingExterno"
+            class="text-center py-5 d-none">
+
+            <div
+                class="spinner-border text-primary mb-3"
+                role="status">
+
+                <span class="visually-hidden">
+                    Carregando...
+                </span>
+
+            </div>
+
+            <p class="text-secondary">
+
+                Consultando API externa...
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ERRO -->
+
+        <div
+            id="erroExterno"
+            class="alert alert-danger d-none"
+            role="alert">
+
+            <i class="bi bi-exclamation-triangle"></i>
+
+            <span id="textoErroExterno">
+
+                Não foi possível carregar os produtos.
+
+            </span>
+
+        </div>
+
+
+
+        <!-- PRODUTOS DA API EXTERNA -->
+
+        <div
+            id="vitrine-externa"
+            class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+            <div class="col-12">
+
+                <div class="text-center py-5">
+
+                    <div class="display-4 mb-3">
+                        📦
+                    </div>
+
+                    <h5>
+                        Produtos da API externa
+                    </h5>
+
+                    <p class="text-secondary">
+
+                        Clique em
+                        <strong>"Carregar produtos"</strong>.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     DIVISOR
+     ========================================================= -->
+
+<div class="container">
+
+    <hr>
+
+</div>
+
+
+
+<!-- =========================================================
+     API INTERNA
+     ========================================================= -->
+
+<section
+    id="meus-produtos"
+    class="py-5 bg-light">
+
+    <div class="container">
+
+
+        <div class="row align-items-end mb-4">
+
+            <div class="col-lg-8">
+
+                <span class="badge bg-success-subtle text-success mb-2">
+
+                    <i class="bi bi-server"></i>
+
+                    API INTERNA
+
+                </span>
+
+
+                <h2 class="fw-bold mb-2">
+
+                    Meus produtos
+
+                </h2>
+
+
+                <p class="text-secondary mb-0">
+
+                    Produtos armazenados no MySQL através
+                    da sua API Spring Boot.
+
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+
+                <button
+                    type="button"
+                    id="btnAtualizar"
+                    class="btn btn-outline-primary">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+
+                    Atualizar
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             FORMULÁRIO
+             ================================================= -->
+
+        <div class="card border-0 shadow-sm mb-5">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5 class="fw-bold mb-1">
+
+                    <i class="bi bi-plus-circle text-success"></i>
+
+                    Cadastrar produto
+
+                </h5>
+
+
+                <p class="text-secondary small mb-0">
+
+                    Os dados serão enviados para o
+                    backend Spring Boot.
+
+                </p>
+
+            </div>
+
+
+            <div class="card-body p-4">
+
+                <form id="form-produto">
+
+                    <div class="row g-3">
+
+
+                        <!-- TÍTULO -->
+
+                        <div class="col-md-8">
+
+                            <label
+                                for="inputTitulo"
+                                class="form-label fw-semibold">
+
+                                Nome do produto
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="inputTitulo"
+                                name="titulo"
+                                class="form-control"
+                                placeholder="Ex: Notebook Lenovo"
+                                required>
+
+                        </div>
+
+
+                        <!-- PREÇO -->
+
+                        <div class="col-md-4">
+
+                            <label
+                                for="inputPreco"
+                                class="form-label fw-semibold">
+
+                                Preço
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    R$
+                                </span>
+
+                                <input
+                                    type="number"
+                                    id="inputPreco"
+                                    name="preco"
+                                    class="form-control"
+                                    placeholder="0.00"
+                                    step="0.01"
+                                    min="0"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CATEGORIA -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                for="inputCategoria"
+                                class="form-label fw-semibold">
+
+                                Categoria
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="inputCategoria"
+                                name="categoria"
+                                class="form-control"
+                                placeholder="Ex: Eletrônicos">
+
+                        </div>
+
+
+                        <!-- IMAGEM -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                for="inputImagem"
+                                class="form-label fw-semibold">
+
+                                URL da imagem
+
+                            </label>
+
+                            <input
+                                type="url"
+                                id="inputImagem"
+                                name="imagem"
+                                class="form-control"
+                                placeholder="https://...">
+
+                        </div>
+
+
+                        <!-- DESCRIÇÃO -->
+
+                        <div class="col-12">
+
+                            <label
+                                for="inputDescricao"
+                                class="form-label fw-semibold">
+
+                                Descrição
+
+                            </label>
+
+                            <textarea
+                                id="inputDescricao"
+                                name="descricao"
+                                class="form-control"
+                                rows="4"
+                                placeholder="Descrição detalhada do produto..."></textarea>
+
+                        </div>
+
+
+                        <!-- BOTÕES -->
+
+                        <div class="col-12">
+
+                            <div class="d-flex flex-wrap gap-2 pt-2">
+
+                                <button
+                                    type="submit"
+                                    id="btnSalvar"
+                                    class="btn btn-success">
+
+                                    <i class="bi bi-database-add"></i>
+
+                                    Salvar no banco
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    id="btnCancelar"
+                                    class="btn btn-outline-secondary"
+                                    hidden>
+
+                                    <i class="bi bi-x-lg"></i>
+
+                                    Cancelar edição
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             MENSAGENS
+             ================================================= -->
+
+        <div
+            id="mensagens"
+            class="mb-4">
+        </div>
+
+
+
+        <!-- =================================================
+             CABEÇALHO DOS PRODUTOS
+             ================================================= -->
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <div>
+
+                <h4 class="fw-bold mb-1">
+
+                    <i class="bi bi-database text-success"></i>
+
+                    Produtos cadastrados
+
+                </h4>
+
+                <p class="text-secondary small mb-0">
+
+                    Dados provenientes da API Spring Boot.
+
+                </p>
+
+            </div>
+
+
+            <span
+                id="contadorProdutos"
+                class="badge bg-secondary">
+
+                0 produtos
+
+            </span>
+
+        </div>
+
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loadingInterno"
+            class="text-center py-5 d-none">
+
+            <div
+                class="spinner-border text-success mb-3"
+                role="status">
+
+                <span class="visually-hidden">
+                    Carregando...
+                </span>
+
+            </div>
+
+            <p class="text-secondary">
+
+                Consultando o banco de dados...
+
+            </p>
+
+        </div>
+
+
+
+        <!-- ERRO -->
+
+        <div
+            id="erroInterno"
+            class="alert alert-danger d-none"
+            role="alert">
+
+            <i class="bi bi-exclamation-triangle"></i>
+
+            <span id="textoErroInterno">
+
+                Não foi possível conectar com a API interna.
+
+            </span>
+
+        </div>
+
+
+
+        <!-- PRODUTOS DO MYSQL -->
+
+        <div
+            id="vitrine-interna"
+            class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+            <div class="col-12">
+
+                <div class="card border-0 shadow-sm">
+
+                    <div class="card-body text-center py-5">
+
+                        <div class="display-5 mb-3">
+                            🗄️
+                        </div>
+
+                        <h5>
+                            Nenhum produto cadastrado
+                        </h5>
+
+                        <p class="text-secondary mb-0">
+
+                            Cadastre seu primeiro produto
+                            acima.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer class="bg-dark text-light py-4">
+
+    <div class="container">
+
+        <div class="row align-items-center g-3">
+
+            <div class="col-md-6">
+
+                <h5 class="mb-1">
+                    🛒 TechStore
+                </h5>
+
+                <p class="text-secondary mb-0 small">
+
+                    Projeto final de integração de APIs REST.
+
+                </p>
+
+            </div>
+
+
+            <div class="col-md-6 text-md-end">
+
+                <div class="d-flex justify-content-md-end gap-2 flex-wrap">
+
+                    <span class="badge text-bg-secondary">
+                        Java
+                    </span>
+
+                    <span class="badge text-bg-secondary">
+                        Spring Boot
+                    </span>
+
+                    <span class="badge text-bg-secondary">
+                        MySQL
+                    </span>
+
+                    <span class="badge text-bg-secondary">
+                        REST
+                    </span>
+
+                    <span class="badge text-bg-secondary">
+                        Bootstrap
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <hr class="border-secondary my-3">
+
+
+        <div class="text-center">
+
+            <small class="text-secondary">
+
+                TechStore © 2026
+
+            </small>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     BOOTSTRAP JS
+     ========================================================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- =========================================================
+     JAVASCRIPT DO PROJETO
+     ========================================================= -->
+
+<script src="app.js"></script>
+
+
+</body>
+
+</html>
