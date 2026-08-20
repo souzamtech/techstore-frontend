@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 const API_BANCO = "http://localhost:8080/produtos";
 const API_EXTERNA = "https://dummyjson.com/products?limit=0";
+=======
+const API_PRODUTOS = "https://dummyjson.com/products";
+const API_SPRING = "http://localhost:8080/produtos"
+>>>>>>> 34e880801ae2adb371d63548ee3e823c97524852
 const formulario = document.querySelector("#formProduto");
 const vitrine = document.querySelector("#vitrine");
 const loading = document.querySelector("#loading");
