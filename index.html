@@ -14,13 +14,13 @@
     <div class="container py-5 text-center">
       <a class="brand text-decoration-none" href="#produtos"><i class="bi bi-bag-fill"></i> TechStore</a>
       <h1 class="display-5 fw-bold mt-4">CRUD de produtos</h1>
-      <p class="lead text-secondary mb-0">Gerencie produtos com a API DummyJSON.</p>
+      <p class="lead text-secondary mb-0">Gerencie produtos armazenados no seu banco de dados.</p>
     </div>
   </header>
 
   <main class="container py-5">
     <div class="alert alert-warning small" role="note">
-      A DummyJSON simula as operações de criar, editar e excluir. As alterações aparecem nesta sessão, mas não são gravadas permanentemente no servidor.
+      Os produtos exibidos são carregados do seu banco de dados. Use o botão abaixo para importar os produtos da DummyJSON e salvá-los no banco.
     </div>
 
     <section class="card shadow-sm border-0 mb-5">
@@ -63,7 +63,7 @@
           <h2 class="h3 fw-bold mb-1">Produtos</h2>
           <a class="small" href="https://dummyjson.com/docs/products" target="_blank" rel="noopener noreferrer">Documentação da API <i class="bi bi-box-arrow-up-right"></i></a>
         </div>
-        <button id="btnCarregarProdutos" class="btn btn-outline-primary" type="button"><i class="bi bi-arrow-clockwise"></i> Atualizar lista</button>
+        <button id="btnCarregarProdutos" class="btn btn-outline-primary" type="button"><i class="bi bi-arrow-clockwise"></i> Importar produtos da API</button>
       </div>
       <div id="mensagem" class="alert d-none" role="alert"></div>
       <div id="loading" class="text-center py-5 d-none" aria-live="polite"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Carregando...</span></div></div>

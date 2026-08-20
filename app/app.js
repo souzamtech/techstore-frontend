@@ -1,4 +1,5 @@
-const API_PRODUTOS = "https://dummyjson.com/products";
+const API_BANCO = "http://localhost:8080/produtos";
+const API_EXTERNA = "https://dummyjson.com/products?limit=0";
 const formulario = document.querySelector("#formProduto");
 const vitrine = document.querySelector("#vitrine");
 const loading = document.querySelector("#loading");
@@ -25,9 +26,30 @@ function setCarregando(ativo) {
   botaoCarregar.disabled = ativo;
 }
 
+function normalizarProdutoBanco(produto) {
+  return {
+    id: produto.id,
+    title: produto.titulo,
+    description: produto.descricao,
+    price: produto.preco,
+    category: produto.categoria,
+    thumbnail: produto.imagem
+  };
+}
+
+function paraProdutoBanco(produto) {
+  return {
+    titulo: produto.title,
+    descricao: produto.description,
+    preco: Number(produto.price),
+    categoria: produto.category,
+    imagem: produto.thumbnail || ""
+  };
+}
+
 function renderizarProdutos() {
   if (!produtos.length) {
-    vitrine.innerHTML = '<p class="col-12 text-center text-secondary py-5 mb-0">Nenhum produto disponível.</p>';
+    vitrine.innerHTML = '<p class="col-12 text-center text-secondary py-5 mb-0">Nenhum produto salvo no banco.</p>';
     return;
   }
 
@@ -51,20 +73,46 @@ function renderizarProdutos() {
 
 async function requisitar(url, opcoes) {
   const resposta = await fetch(url, opcoes);
-  if (!resposta.ok) throw new Error("A API retornou um erro.");
-  return resposta.json();
+  if (!resposta.ok) throw new Error(`A requisição falhou (${resposta.status}).`);
+  return resposta.status === 204 ? null : resposta.json();
 }
 
-async function carregarProdutos() {
+async function carregarProdutosDoBanco() {
+  const produtosDoBanco = await requisitar(API_BANCO);
+  produtos = produtosDoBanco.map(normalizarProdutoBanco);
+  renderizarProdutos();
+}
+
+async function importarProdutosDaApi() {
   setCarregando(true);
   mensagem.className = "alert d-none";
 
   try {
-    const { products } = await requisitar(`${API_PRODUTOS}?limit=12`);
-    produtos = products;
-    renderizarProdutos();
+    const { products: produtosExternos } = await requisitar(API_EXTERNA);
+    const produtosExistentes = await requisitar(API_BANCO);
+    const chavesExistentes = new Set(
+      produtosExistentes.map(({ titulo, categoria }) => `${titulo}::${categoria}`)
+    );
+    const novosProdutos = produtosExternos.filter(produto =>
+      !chavesExistentes.has(`${produto.title}::${produto.category}`)
+    );
+
+    for (const produto of novosProdutos) {
+      await requisitar(API_BANCO, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(paraProdutoBanco(produto))
+      });
+    }
+
+    await carregarProdutosDoBanco();
+    exibirMensagem(
+      novosProdutos.length
+        ? `${novosProdutos.length} produto(s) da API foram salvos no banco.`
+        : "Todos os produtos da API já estão salvos no banco."
+    );
   } catch (erro) {
-    exibirMensagem("Não foi possível carregar os produtos.", "danger");
+    exibirMensagem("Não foi possível importar os produtos para o banco.", "danger");
     console.error(erro);
   } finally {
     setCarregando(false);
@@ -96,51 +144,47 @@ function iniciarEdicao(id) {
 async function salvarProduto(evento) {
   evento.preventDefault();
   const dados = Object.fromEntries(new FormData(formulario));
-  dados.price = Number(dados.price);
 
   try {
     if (produtoEmEdicao) {
-      const atualizado = await requisitar(`${API_PRODUTOS}/${produtoEmEdicao.id}`, {
+      await requisitar(`${API_BANCO}/${produtoEmEdicao.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dados)
+        body: JSON.stringify(paraProdutoBanco(dados))
       });
-      produtos = produtos.map(item => item.id === produtoEmEdicao.id ? { ...item, ...atualizado, ...dados } : item);
-      exibirMensagem("Produto atualizado com sucesso.");
+      exibirMensagem("Produto atualizado no banco com sucesso.");
     } else {
-      const criado = await requisitar(`${API_PRODUTOS}/add`, {
+      await requisitar(API_BANCO, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dados)
+        body: JSON.stringify(paraProdutoBanco(dados))
       });
-      produtos.unshift({ ...dados, ...criado, thumbnail: dados.thumbnail });
-      exibirMensagem("Produto criado com sucesso.");
+      exibirMensagem("Produto salvo no banco com sucesso.");
     }
 
     cancelarEdicao();
-    renderizarProdutos();
+    await carregarProdutosDoBanco();
   } catch (erro) {
-    exibirMensagem("Não foi possível salvar o produto.", "danger");
+    exibirMensagem("Não foi possível salvar o produto no banco.", "danger");
     console.error(erro);
   }
 }
 
 async function excluirProduto(id) {
-  if (!window.confirm("Deseja excluir este produto?")) return;
+  if (!window.confirm("Deseja excluir este produto do banco?")) return;
 
   try {
-    await requisitar(`${API_PRODUTOS}/${id}`, { method: "DELETE" });
-    produtos = produtos.filter(produto => produto.id !== id);
-    renderizarProdutos();
-    exibirMensagem("Produto excluído com sucesso.");
+    await requisitar(`${API_BANCO}/${id}`, { method: "DELETE" });
+    await carregarProdutosDoBanco();
+    exibirMensagem("Produto excluído do banco com sucesso.");
   } catch (erro) {
-    exibirMensagem("Não foi possível excluir o produto.", "danger");
+    exibirMensagem("Não foi possível excluir o produto do banco.", "danger");
     console.error(erro);
   }
 }
 
 formulario.addEventListener("submit", salvarProduto);
-botaoCarregar.addEventListener("click", carregarProdutos);
+botaoCarregar.addEventListener("click", importarProdutosDaApi);
 botaoCancelar.addEventListener("click", cancelarEdicao);
 vitrine.addEventListener("click", ({ target }) => {
   const botao = target.closest("button[data-acao]");
@@ -151,4 +195,7 @@ vitrine.addEventListener("click", ({ target }) => {
   if (botao.dataset.acao === "excluir") excluirProduto(id);
 });
 
-carregarProdutos();
+carregarProdutosDoBanco().catch(erro => {
+  exibirMensagem("Não foi possível carregar os produtos do banco. Verifique se o backend está ligado.", "danger");
+  console.error(erro);
+});
