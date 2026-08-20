@@ -1,4 +1,5 @@
 const API_PRODUTOS = "https://dummyjson.com/products";
+const API_SPRING = "http://localhost:8080/produtos"
 const formulario = document.querySelector("#formProduto");
 const vitrine = document.querySelector("#vitrine");
 const loading = document.querySelector("#loading");
